@@ -70,8 +70,8 @@ module.exports = function rx(root, opt) {
   function picture(n) {
     const t = tagOf(n);
     if (t === 'IMG') {
-      const file = (n.getAttribute('src') || '').split('/').pop().split('?')[0]; const alt = (n.getAttribute('alt') || '').trim();
-      const logo = /logo/i.test(file); out.push({ role: 'Picture', text: (logo ? 'Logo' : 'Photograph') + (alt ? ': ' + alt : '') + ' (' + file + ')', fixed: true });
+      const src = n.getAttribute('src') || ''; const file = /^data:/i.test(src) ? '' : src.split('/').pop().split('?')[0]; const alt = (n.getAttribute('alt') || '').trim();          // a picture stored inside the page has no file name
+      const logo = /logo/i.test(file); out.push({ role: 'Picture', text: (logo ? 'Logo' : 'Photograph') + (alt ? ': ' + alt : '') + (file ? ' (' + file + ')' : ''), fixed: true });
     } else if (bigSvg(n)) {
       const name = cls(n).replace(/ art /, ' ').trim().split(/\s+/)[0] || 'drawing'; out.push({ role: 'Picture', text: 'Drawing: ' + name, fixed: true });
     }

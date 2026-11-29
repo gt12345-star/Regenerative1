@@ -1,4 +1,4 @@
-"""python3 build_sheet.py <sheet folder> [--name "File Name"] [--fonts <folder with gothic-400.woff2, gelasio-400.woff2, gelasio-700.woff2>]
+"""python3 build_sheet.py <sheet folder> [--name "File Name"] [--hub <address of the page that lists every sheet>] [--hub-hosted ../] [--fonts <folder>]
 Turns <sheet folder>/sheet.json (+ raw/<ID>.jpg pictures) into the review sheet:
   <sheet folder>/site/index.html + site/img/*.jpg   the version to host (pictures load as they are needed)
   <sheet folder>/<File Name>.html                   the same sheet as ONE file, pictures inside it, to attach to an email
@@ -10,6 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 folder = os.path.abspath(sys.argv[1]); args = sys.argv[2:]
 name = args[args.index('--name') + 1] if '--name' in args else None
 fonts_dir = args[args.index('--fonts') + 1] if '--fonts' in args else os.path.join(HERE, 'fonts')
+hub = args[args.index('--hub') + 1] if '--hub' in args else None          # shows an "All sheets" link in the sheet's top bar
+hub_hosted = args[args.index('--hub-hosted') + 1] if '--hub-hosted' in args else hub
 sheet = json.load(open(os.path.join(folder, 'sheet.json'), encoding='utf-8'))
 raw = os.path.join(folder, 'raw'); site = os.path.join(folder, 'site'); os.makedirs(os.path.join(site, 'img'), exist_ok=True)
 name = name or ('Review-Sheet_' + ''.join(c if c.isalnum() else '-' for c in sheet['sheet']['title']).strip('-') + '_' + sheet['sheet'].get('made', ''))
@@ -32,6 +34,7 @@ def jpeg(im, width, q):
 
 def build(inline):
     data = json.loads(json.dumps(sheet)); pics = 0; weight = 0
+    if hub if inline else hub_hosted: data['sheet']['hub'] = hub if inline else hub_hosted
     for g in data['groups']:
         for s in g['sections']:
             f = s.pop('img', None)

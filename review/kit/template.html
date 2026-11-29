@@ -33,6 +33,9 @@ textarea{resize:vertical}
 .ttl .k{font:400 27px/1 var(--tag);letter-spacing:.03em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
 .ttl b{font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl .proj{font-size:13px;color:#B9C6DA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub{align-self:center;flex:none;display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border:1px solid #5874A0;border-radius:8px;color:#fff;font-size:13.5px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
+.hub:hover{background:#17386A}
+.hub span{margin-left:.3em}
 .tools{display:flex;align-items:center;gap:10px}
 .find{position:relative}
 .find input{width:220px;height:40px;border-radius:8px;border:1px solid #48638F;background:#17386A;color:#fff;padding:0 12px;font-size:15px}
@@ -261,6 +264,8 @@ noscript p{max-width:560px;margin:60px auto;padding:20px;background:#fff;font-si
   .bar-in{padding:8px 12px;gap:8px;flex-wrap:wrap}
   .ttl{flex:1 1 100%}
   .ttl .k{font-size:22px}
+  .hub span{display:none}
+  .hub{padding:0 9px;min-height:30px}
   .ttl b{font-size:14px}
   .tools{flex:1 1 100%;gap:8px}
   .find{flex:1;min-width:0}
@@ -283,7 +288,7 @@ noscript p{max-width:560px;margin:60px auto;padding:20px;background:#fff;font-si
 }
 @media print{
   body{background:#fff}
-  .bar,.rail,.sub,.how,.pager,.lt,.chips,.reflinks,.toast,.veil,.results{display:none!important}
+  .bar,.rail,.sub,.how,.pager,.lt,.chips,.reflinks,.toast,.veil,.results,.hub{display:none!important}
   .lay{display:block;padding:0}
   .sec{box-shadow:none;border:1px solid #999;break-inside:avoid;grid-template-columns:200px minmax(0,1fr)}
   .ref-in{position:static}
@@ -306,7 +311,7 @@ var LINE = {}, SEC = {}, GRP = {};
 GROUPS.forEach(function (g) { GRP[g.code] = g; g.sections.forEach(function (s) { SEC[s.id] = s; s._g = g; s.lines.forEach(function (l) { LINE[l.id] = l; l._s = s; }); }); });
 var WORD = SHEET.piece || 'section', WORDS = SHEET.pieces || WORD + 's';      // a sheet of ads calls its pieces "ad"
 var HASPICS = GROUPS.some(function (g) { return g.sections.some(function (s) { return !!s.img; }); });      // a sheet of plain copy has no pictures to judge
-var FLAGS = [['love', 'Love it', 'keep'], ['remove', 'Remove ' + WORD, 'rm'], ['shorten', 'Shorten', ''], ['stronger', 'Stronger copy', ''], ['design', 'Better design', '']].filter(function (f) { return HASPICS || f[0] !== 'design'; });
+var FLAGS = [['love', 'Love it', 'keep'], ['remove', 'Remove ' + WORD, 'rm'], ['shorten', 'Shorten', ''], ['stronger', 'Stronger copy', ''], ['design', 'Better design', '']].filter(function (f) { return (HASPICS || f[0] !== 'design') && (!SHEET.flags || SHEET.flags.indexOf(f[0]) >= 0); });          // sheet.flags narrows the verdicts (a sheet of logos has no copy to shorten)
 var FLAGWORD = { remove: 'remove this ' + WORD, shorten: 'shorten', stronger: 'stronger copy', design: 'better design', love: 'love it, keep as it is' };
 
 /* ---------- small helpers ---------- */
@@ -460,7 +465,7 @@ function shell() {
   var q = h('input', { type: 'search', id: 'q', placeholder: window.innerWidth < 700 ? 'Find' : 'Find any words', 'aria-label': 'Find any words in this sheet', autocomplete: 'off', oninput: function () { find(this.value); }, onfocus: function () { if (this.value) find(this.value); }, onkeydown: function (ev) { if (ev.key === 'Escape') { this.value = ''; find(''); this.blur(); } } });
   app.appendChild(h('header', { class: 'bar' },
     h('div', { class: 'bar-in' },
-      h('div', { class: 'ttl' }, h('span', { class: 'k', text: 'Review sheet' }), h('b', { text: SHEET.title }), SHEET.project ? h('span', { class: 'proj', text: SHEET.project }) : null),
+      h('div', { class: 'ttl' }, SHEET.hub ? h('a', { class: 'hub', href: SHEET.hub, title: 'See every review sheet', 'aria-label': 'All review sheets' }, '\u2039 All', h('span', { text: ' sheets' })) : null, h('span', { class: 'k', text: 'Review sheet' }), h('b', { text: SHEET.title }), SHEET.project ? h('span', { class: 'proj', text: SHEET.project }) : null),
       h('div', { class: 'tools' },
         h('div', { class: 'find' }, q),
         h('button', { class: 'b ghost', id: 'b-edits', type: 'button', onclick: function () { go('edits'); } }, 'My edits ', h('span', { class: 'count', id: 'n-all' })),

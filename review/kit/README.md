@@ -38,6 +38,15 @@ Plain copy:
     python3 -I from_text.py copy.md --title "Email Sequence" --out <out>      # "# Page [CODE]", "## Section", "---", "- item", "Subject: ..."
     python3 build_sheet.py <out>
 
+Anything else made of blocks on a page (a magazine laid out as pages, a brand sheet, a landing page) is read by `extract_site.js` too: give the
+page as `{code, file, name, sel}` where `sel` is the CSS selector of its pieces (`.page`, `section`, ...). A deck of slides or a set of logos goes
+through `extract_cards.js` with one picture per piece; `force: true` reads words that are hidden at that moment (speaker notes, an animation).
+
+Give `build_sheet.py --hub <address>` when the sheets are listed on one page: every sheet then carries an "All sheets" link back to it.
+`sheet.flags` (for example `["love","remove","design"]`) narrows the verdict buttons for work that has no copy to shorten.
+
+Before a sheet goes on a public address, read it for anything the project keeps off public pages (names, figures, private notes).
+
 Then check it: `node smoke_sheet.js <out>/site/index.html`
 
 Rules that keep sheets trustworthy:
