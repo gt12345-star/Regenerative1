@@ -457,7 +457,7 @@ function paintCounts() {
 }
 function shell() {
   var app = $('app');
-  var q = h('input', { type: 'search', id: 'q', placeholder: 'Find any words', 'aria-label': 'Find any words in this sheet', autocomplete: 'off', oninput: function () { find(this.value); }, onfocus: function () { if (this.value) find(this.value); }, onkeydown: function (ev) { if (ev.key === 'Escape') { this.value = ''; find(''); this.blur(); } } });
+  var q = h('input', { type: 'search', id: 'q', placeholder: window.innerWidth < 700 ? 'Find' : 'Find any words', 'aria-label': 'Find any words in this sheet', autocomplete: 'off', oninput: function () { find(this.value); }, onfocus: function () { if (this.value) find(this.value); }, onkeydown: function (ev) { if (ev.key === 'Escape') { this.value = ''; find(''); this.blur(); } } });
   app.appendChild(h('header', { class: 'bar' },
     h('div', { class: 'bar-in' },
       h('div', { class: 'ttl' }, h('span', { class: 'k', text: 'Review sheet' }), h('b', { text: SHEET.title }), SHEET.project ? h('span', { class: 'proj', text: SHEET.project }) : null),
