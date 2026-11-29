@@ -51,7 +51,7 @@ textarea{resize:vertical}
 .warn{background:var(--gold-bg);color:#5B4300;font-size:14px;text-align:center;padding:7px 16px;border-bottom:1px solid #EAD48F}
 
 /* page picker for narrow screens */
-.sub{display:none;background:#fff;border-bottom:1px solid var(--rule);padding:8px 14px;position:sticky;top:60px;z-index:20}
+.sub{display:none;background:#fff;border-bottom:1px solid var(--rule);padding:8px 14px;position:sticky;top:var(--bar,60px);z-index:20}
 .sub select{width:100%;height:42px;border-radius:8px;border:1px solid #B9C4D4;background:#fff;padding:0 10px;font-weight:700;font-size:15px}
 
 /* ---------- layout ---------- */
@@ -246,6 +246,8 @@ noscript p{max-width:560px;margin:60px auto;padding:20px;background:#fff;font-si
   .sec{grid-template-columns:250px minmax(0,1fr)}
 }
 @media (max-width:940px){
+  /* a phone zooms the whole page when a box with small type is tapped: 16px keeps it still */
+  .find input,.sub select,.note textarea,.box textarea,.pinrow textarea,.dlg .raw{font-size:16px}
   .lay{grid-template-columns:minmax(0,1fr);padding:14px;gap:0}
   .rail{display:none}
   .sub{display:block}
@@ -255,7 +257,7 @@ noscript p{max-width:560px;margin:60px auto;padding:20px;background:#fff;font-si
   .lb{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
-  html{scroll-padding-top:128px}
+  html{scroll-padding-top:calc(var(--bar,90px) + 66px)}
   .bar-in{padding:8px 12px;gap:8px;flex-wrap:wrap}
   .ttl{flex:1 1 100%}
   .ttl .k{font-size:22px}
@@ -264,20 +266,19 @@ noscript p{max-width:560px;margin:60px auto;padding:20px;background:#fff;font-si
   .find{flex:1;min-width:0}
   .find input{width:100%}
   .b{padding:0 11px}
-  .sub{top:96px}
   .ph h1{font-size:38px}
   .how ol{grid-template-columns:minmax(0,1fr);gap:10px}
-  .sec{grid-template-columns:minmax(0,1fr);scroll-margin-top:150px}
+  .sec{grid-template-columns:minmax(0,1fr);scroll-margin-top:calc(var(--bar,90px) + 62px)}
   .ref{border-right:0;border-bottom:2px solid var(--red);padding:14px 14px 16px}
   .ref-in{position:static}
   .pic{max-height:190px}
-  .ln{grid-template-columns:minmax(0,1fr);padding:10px 14px 11px;scroll-margin-top:150px}
+  .ln{grid-template-columns:minmax(0,1fr);padding:10px 14px 11px;scroll-margin-top:calc(var(--bar,90px) + 62px)}
   .lref{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-top:0;margin-bottom:3px}
   .role,.mark{margin-top:0}
   .lt{grid-column:1;margin-left:0;padding-top:8px;gap:6px}
   .lt button{padding:7px 10px;border-color:var(--rule)}
   .it{grid-template-columns:minmax(0,1fr)}
-  .results{top:104px;right:10px;left:10px;width:auto}
+  .results{top:calc(var(--bar,90px) + 6px);right:10px;left:10px;width:auto}
   .dlg{padding:20px 16px}
 }
 @media print{
@@ -474,6 +475,9 @@ function shell() {
   app.appendChild(h('div', { class: 'lay' }, rail, h('main', { class: 'main', id: 'main' })));
   app.appendChild(h('div', { class: 'toast', id: 'toast', role: 'status', 'aria-live': 'polite', hidden: true }));
   app.appendChild(h('div', { class: 'veil', id: 'veil', hidden: true }));
+  /* the bar's real height (it wraps onto two rows on a phone), so the page picker sits right under it */
+  function setBar() { var b = app.querySelector('.bar'); if (b && b.offsetHeight) document.documentElement.style.setProperty('--bar', b.offsetHeight + 'px'); }
+  setBar(); window.addEventListener('resize', setBar); if (document.fonts && document.fonts.ready) document.fonts.ready.then(setBar);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('veil').hidden) closeVeil(); });
   document.addEventListener('click', function (ev) { var r = $('results'); if (!r.hidden && !r.contains(ev.target) && ev.target !== q) r.hidden = true; });
 }

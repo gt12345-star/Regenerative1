@@ -41,8 +41,9 @@ Plain copy:
 Then check it: `node smoke_sheet.js <out>/site/index.html`
 
 Rules that keep sheets trustworthy:
-- A sheet is a snapshot. Give every new one a new `sheet.id` and a new address; never change a sheet people already have, because their
-  unsent edits are kept in their browser under that id.
+- A sheet is a snapshot. Give every new one a new `sheet.id` and a new address. Never change the data of a sheet people already have
+  (its sections, lines or references), because their unsent edits are kept in their browser under that id and point at those
+  references. Rebuilding it with a corrected `template.html` and the same `sheet.json` is safe.
 - References are positions (`HOME-3.2`), so they shift when the work changes. Every edit therefore also carries the wording it was
   written against (`was`). Apply edits by reference AND wording, and say so when the two disagree.
 
