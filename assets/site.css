@@ -2798,3 +2798,6 @@ html.no-js.bul .top{background:#fff}
 /* the menu board's Longevity Chamber row has no list beside it now (November 26), so its text takes the full width */
 .bul .mtier.t-e{grid-template-columns:minmax(0,1fr)}
 .bul .mtier.t-e header>p:last-child{max-width:44em}
+
+/* v56: two names under the first screen's picture */
+.bul .dr-doc figcaption .b2{margin-top:9px}

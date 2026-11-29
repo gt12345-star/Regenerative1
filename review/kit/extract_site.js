@@ -16,7 +16,7 @@ const rx = require('./rx');
   fs.mkdirSync(raw, { recursive: true });
   const W = cfg.width || 1440, MAXH = cfg.maxShot || 2600;
   const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1 });
+  const ctx = await b.newContext({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });          // motion off: a number that counts up is read at its final value, not part-way
   const groups = []; const seen = new Map(); let shots = 0;
   const still = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} header.top{position:static!important} .dock{display:none!important}';
   async function open(file) {
